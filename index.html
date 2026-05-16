@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Resume Reviewer | Optimize Your Career</title>
+    <meta name="description" content="Get an instant ATS score and expert feedback on your resume with our AI-powered reviewer." />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <div id="app">
+      <header>
+        <nav>
+          <div class="logo">
+            <span class="gradient-text">Resume</span><span>AI</span>
+          </div>
+          <div class="nav-links">
+            <a href="#features">Features</a>
+            <a href="#about">How it works</a>
+            <button class="btn-primary" id="getStartedBtn">Try Now</button>
+          </div>
+        </nav>
+      </header>
+
+      <main>
+        <section class="hero">
+          <div class="hero-content">
+            <h1 class="animate-up">Land Your <span class="highlight">Dream Job</span> With AI</h1>
+            <p class="animate-up delay-1">Upload your resume and get an instant recruiter-level analysis and ATS score optimization.</p>
+            
+            <div class="upload-container animate-up delay-2">
+              <div class="input-group">
+                <label for="targetRole">Target Role</label>
+                <input type="text" id="targetRole" placeholder="e.g. AI Engineer, Product Manager" required>
+              </div>
+
+              <div id="dropZone" class="drop-zone">
+                <div class="drop-zone-content">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="feather feather-upload-cloud"><path d="M16 16l-4-4-4 4"></path><path d="M12 12v9"></path><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"></path><polyline points="16 16 12 12 8 16"></polyline></svg>
+                  <p>Drag & drop your resume or <span>browse</span></p>
+                  <p class="file-types">Supports PDF, DOCX (Max 5MB)</p>
+                </div>
+                <input type="file" id="resumeUpload" hidden accept=".pdf,.docx">
+              </div>
+              
+              <div id="fileInfo" class="file-info hidden">
+                <div class="file-details">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+                  <span id="fileName">resume.pdf</span>
+                </div>
+                <button id="removeFile" class="btn-icon">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+              </div>
+
+              <button id="analyzeBtn" class="btn-submit" disabled>Analyze Resume</button>
+            </div>
+          </div>
+        </section>
+
+        <section id="results" class="results-section hidden">
+          <div class="results-header">
+            <h2>Analysis Result</h2>
+            <div id="scoreBadge" class="score-badge">85%</div>
+          </div>
+
+          <div class="results-grid">
+            <div class="result-card glass">
+              <h3>Formatting Score</h3>
+              <div class="progress-bar">
+                <div id="formattingProgress" class="progress" style="width: 0%"></div>
+              </div>
+              <p class="score-text"><span id="formattingScore">0</span>%</p>
+            </div>
+
+            <div class="result-card glass">
+              <h3>Keyword Relevance</h3>
+              <div class="progress-bar">
+                <div id="keywordProgress" class="progress" style="width: 0%"></div>
+              </div>
+              <p class="score-text"><span id="keywordScore">0</span>%</p>
+            </div>
+
+            <div class="result-card glass">
+              <h3>Readability</h3>
+              <div class="progress-bar">
+                <div id="readabilityProgress" class="progress" style="width: 0%"></div>
+              </div>
+              <p class="score-text"><span id="readabilityScore">0</span>%</p>
+            </div>
+
+            <div class="result-card glass">
+              <h3>Impact Score</h3>
+              <div class="progress-bar">
+                <div id="impactProgress" class="progress" style="width: 0%"></div>
+              </div>
+              <p class="score-text"><span id="impactScore">0</span>%</p>
+            </div>
+
+            <div class="result-card glass full-width">
+              <h3>ATS Summary</h3>
+              <p id="atsSummary">Analyzing your resume match...</p>
+            </div>
+
+            <div class="result-card glass full-width">
+              <h3>Resume Evaluation</h3>
+              <div class="evaluation-grid">
+                <div class="eval-item"><span>Clarity</span> <p id="evalClarity">-</p></div>
+                <div class="eval-item"><span>Structure</span> <p id="evalStructure">-</p></div>
+                <div class="eval-item"><span>Grammar</span> <p id="evalGrammar">-</p></div>
+                <div class="eval-item"><span>Achievements</span> <p id="evalAchievements">-</p></div>
+                <div class="eval-item"><span>Tech Skills</span> <p id="evalTech">-</p></div>
+                <div class="eval-item"><span>Impact</span> <p id="evalImpact">-</p></div>
+                <div class="eval-item"><span>Action Verbs</span> <p id="evalVerbs">-</p></div>
+                <div class="eval-item"><span>Formatting</span> <p id="evalFormat">-</p></div>
+              </div>
+            </div>
+
+            <div class="result-card glass full-width">
+              <h3>Missing Keywords & Skills</h3>
+              <div id="keywordsCategorized" class="keyword-categories">
+                <div class="keyword-cat">
+                  <h4>Technical Skills</h4>
+                  <div id="catTech" class="tag-container"></div>
+                </div>
+                <div class="keyword-cat">
+                  <h4>Tools & Frameworks</h4>
+                  <div id="catTools" class="tag-container"></div>
+                </div>
+                <div class="keyword-cat">
+                  <h4>Action Verbs</h4>
+                  <div id="catVerbs" class="tag-container"></div>
+                </div>
+                <div class="keyword-cat">
+                  <h4>Suggested Certifications</h4>
+                  <div id="catCerts" class="tag-container"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="result-card glass full-width">
+              <h3>Key Improvements</h3>
+              <ul id="improvementsList" class="check-list">
+                <li>Strengthen bullet points with metrics.</li>
+                <li>Add a clear summary section.</li>
+              </ul>
+            </div>
+
+            <div class="result-card glass full-width">
+              <h3>Achievement-Oriented Rewrites</h3>
+              <div id="optimizedBullets" class="bullet-comparison">
+                <!-- Dynamically populated -->
+              </div>
+            </div>
+
+            <div class="result-card glass full-width">
+              <div class="verdict-header">
+                <h3>Recruiter's Final Verdict</h3>
+                <div class="probability-container">
+                  <span>Hiring Probability</span>
+                  <div id="hiringProb" class="prob-badge">65%</div>
+                </div>
+              </div>
+              
+              <div class="verdict-content">
+                <div class="verdict-main">
+                  <h4>Impression</h4>
+                  <p id="recruiterImpression">-</p>
+                </div>
+                
+                <div class="verdict-grid">
+                  <div class="verdict-item add">
+                    <h4>Sections to Add</h4>
+                    <ul id="sectionsAdd"></ul>
+                  </div>
+                  <div class="verdict-item remove">
+                    <h4>Sections to Remove</h4>
+                    <ul id="sectionsRemove"></ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <p>&copy; 2026 ResumeAI. Powered by Google Gemini Pro.</p>
+      </footer>
+
+      <!-- Loading Overlay -->
+      <div id="loadingOverlay" class="overlay hidden">
+        <div class="loader">
+          <div class="spinner"></div>
+          <p>AI is scanning your resume...</p>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
